@@ -37,4 +37,4 @@ async def convert(file: UploadFile = File(...), pitch: int = Form(0)):
             raise HTTPException(500, "Conversion failed")
         data = open(wo, "rb").read()
     return Response(content=data, media_type="audio/wav",
-                    headers={"X-Convert-Seconds": f"{time.time()-t0:.2f}"})1
+                    headers={"X-Convert-Seconds": f"{time.time()-t0:.2f}"})
