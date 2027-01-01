@@ -32,7 +32,7 @@ async def convert(file: UploadFile = File(...), pitch: int = Form(-3)):
         kw = dict(pitch=pitch, index_rate=0.82, volume_envelope=0.25, protect=0.20,
                   f0_method="rmvpe", input_path=wi, output_path=wo, pth_path=PTH,
                   index_path=IDX, export_format="WAV", embedder_model="contentvec",
-                  proposed_pitch=False, sid=0,
+                  proposed_pitch=False, proposed_pitch_threshold=155.0, sid=0,
                   f0_autotune=False, f0_autotune_strength=1.0, split_audio=False,
                   clean_audio=False, clean_strength=0.5, post_process=False)
         with lock:
