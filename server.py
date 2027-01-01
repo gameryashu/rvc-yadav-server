@@ -30,7 +30,9 @@ async def convert(file: UploadFile = File(...), pitch: int = Form(0)):
         kw = dict(pitch=pitch, index_rate=0.65, volume_envelope=1.0, protect=0.33,
                   f0_method="rmvpe", input_path=wi, output_path=wo, pth_path=PTH,
                   index_path=IDX, export_format="WAV", embedder_model="contentvec",
-                  proposed_pitch=True, proposed_pitch_threshold=155.0, sid=0)
+                  proposed_pitch=True, proposed_pitch_threshold=155.0, sid=0,
+                  f0_autotune=False, f0_autotune_strength=1.0, split_audio=False,
+                  clean_audio=False, clean_strength=0.5, post_process=False)
         with lock:
             core.run_infer_script(**{k: v for k, v in kw.items() if k in VALID})
         if not os.path.exists(wo):
